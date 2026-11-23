@@ -10,7 +10,7 @@ macro(BuildLibreSSL)
     elseif (APPLE)
     else()
       list(APPEND LIBRESSL_DLLS_LIST "lib${LIBSUFFIX}/libcrypto.so.57.2.0")
-      list(APPEND LIBRESSL_DLLS_LIST "lib${LIBSUFFIX}/libtls.so.33.2.0")
+      list(APPEND LIBRESSL_DLLS_LIST "lib${LIBSUFFIX}/libtls.so.33.3.0")
       list(APPEND LIBRESSL_DLLS_LIST "lib${LIBSUFFIX}/libssl.so.60.2.0")
     endif()
 	
