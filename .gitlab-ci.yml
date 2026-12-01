@@ -6,9 +6,9 @@ stages:
 
 variables:
   MASTER_ALPINE_IMAGE_TAG: "$CI_REGISTRY_IMAGE/master:alpine-3"
-  MERGE_REQUEST_BRANCH_ALPINE_IMAGE_TAG: "$CI_REGISTRY_IMAGE/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME:alpine-3"
-  MERGE_REQUEST_BRANCH_MANYLINUX2014_IMAGE_TAG: "$CI_REGISTRY_IMAGE/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME:manylinux2014-4"
-  MERGE_REQUEST_BRANCH_MANYLINUX2_28_IMAGE_TAG: "$CI_REGISTRY_IMAGE/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME:manylinux2_28-4"
+  MERGE_REQUEST_BRANCH_ALPINE_IMAGE_TAG: "$CI_REGISTRY_IMAGE/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME:alpine-3-mr$CI_MERGE_REQUEST_IID"
+  MERGE_REQUEST_BRANCH_MANYLINUX2014_IMAGE_TAG: "$CI_REGISTRY_IMAGE/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME:manylinux2014-4-mr$CI_MERGE_REQUEST_IID"
+  MERGE_REQUEST_BRANCH_MANYLINUX2_28_IMAGE_TAG: "$CI_REGISTRY_IMAGE/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME:manylinux2_28-4-mr$CI_MERGE_REQUEST_IID"
   INGESTION_DOCKER_WITH_PYTHON_IMAGE_TAG: "$CI_REGISTRY_IMAGE/docker_with_python:19.03"
 
 devel-container-alpine-gitlab:
@@ -74,7 +74,10 @@ compile-alpine-master:
     key: ccache_master
     paths:
     - ccache_master
-    - 3rdparty
+    # Only what the build downloads: the tracked files in 3rdparty/ must come from the checkout
+    - 3rdparty/*-*
+    - 3rdparty/CMakeArtifacts
+    - 3rdparty/java
   artifacts:
     expire_in: 1 hr
     paths:
@@ -103,7 +106,10 @@ compile-merge-request-alpine:
     key: cache_alpine
     paths:
     - ccache_alpine
-    - 3rdparty
+    # Only what the build downloads: the tracked files in 3rdparty/ must come from the checkout
+    - 3rdparty/*-*
+    - 3rdparty/CMakeArtifacts
+    - 3rdparty/java
   artifacts:
     expire_in: 1 hr
     paths:
@@ -132,7 +138,10 @@ compile-merge-request-manylinux2014:
     key: cache_manylinux_2014
     paths:
     - ccache_manylinux2014
-    - 3rdparty
+    # Only what the build downloads: the tracked files in 3rdparty/ must come from the checkout
+    - 3rdparty/*-*
+    - 3rdparty/CMakeArtifacts
+    - 3rdparty/java
   artifacts:
     expire_in: 1 hr
     paths:
@@ -161,7 +170,10 @@ compile-merge-request-manylinux2_28:
     key: cache_manylinux2_28
     paths:
     - ccache_manylinux2_28
-    - 3rdparty
+    # Only what the build downloads: the tracked files in 3rdparty/ must come from the checkout
+    - 3rdparty/*-*
+    - 3rdparty/CMakeArtifacts
+    - 3rdparty/java
   artifacts:
     expire_in: 1 hr
     paths:
@@ -200,7 +212,10 @@ unit-tests-alpine:
   cache:
     key: cache_alpine
     paths:
-    - 3rdparty
+    # Only what the build downloads: the tracked files in 3rdparty/ must come from the checkout
+    - 3rdparty/*-*
+    - 3rdparty/CMakeArtifacts
+    - 3rdparty/java
   script:
   - cd out/build/MergeRequestAlpine
   - ctest -V
@@ -222,7 +237,10 @@ unit-tests-manylinux2014:
   cache:
     key: cache_manylinux_2014
     paths:
-    - 3rdparty
+    # Only what the build downloads: the tracked files in 3rdparty/ must come from the checkout
+    - 3rdparty/*-*
+    - 3rdparty/CMakeArtifacts
+    - 3rdparty/java
   script:
   - cd out/build/MergeRequestManyLinux2014
   - ctest -V
@@ -244,7 +262,10 @@ unit-tests-manylinux2_28:
   cache:
     key: cache_manylinux2_28
     paths:
-    - 3rdparty
+    # Only what the build downloads: the tracked files in 3rdparty/ must come from the checkout
+    - 3rdparty/*-*
+    - 3rdparty/CMakeArtifacts
+    - 3rdparty/java
   script:
   - cd out/build/MergeRequestManyLinux2_28
   - ctest -V
