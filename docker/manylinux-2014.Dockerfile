@@ -5,7 +5,7 @@ FROM quay.io/pypa/manylinux2014_x86_64:2026.05.02-2
 RUN curl -sSL  -o ninja.zip "https://github.com/ninja-build/ninja/releases/download/v1.10.2/ninja-linux.zip"
 RUN unzip ninja.zip && mv ninja /usr/local/bin/ && rm -vf ninja* && ln -s /usr/local/bin/ninja /usr/local/bin/ninja-build
 
-RUN yum install -y vim less gdb java-1.8.0-openjdk-devel ccache perl perl-IPC-Cmd
+RUN yum install -y vim less gdb java-1.8.0-openjdk-devel ccache perl perl-IPC-Cmd perl-Time-Piece
 
 COPY python/requirements-dev-with-docs.txt /tmp/requirements-dev.txt
 
