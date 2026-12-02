@@ -220,7 +220,7 @@ Json::Value TranslateChannelDescriptor(Json::Value const & root, bool isPrimaryC
   channelDescriptorJson["valueRange"] = valueRangeJson;
   channelDescriptorJson["channelMapping"] = isPrimaryChannel ? "Direct" : (root["ChannelMapping"].asInt64() == 1976800267773298824LL ? "PerTrace" : "Direct");
   channelDescriptorJson["mappedValues"] = isPrimaryChannel ? 0 : root.get("MappedValues", 1).asInt();
-  channelDescriptorJson["discrete"] = TranslateBoolean(root, "DiscreteData");
+  channelDescriptorJson["discrete"] = TranslateBoolean(root, isPrimaryChannel ? "DiscreteData" : "Discrete");
   channelDescriptorJson["renderable"] = isPrimaryChannel ? true : TranslateBoolean(root, "Renderable");
   channelDescriptorJson["allowLossyCompression"] = isPrimaryChannel ? !TranslateBoolean(root, "DiscreteData") : TranslateBoolean(root, "AllowLossyCompression");
   channelDescriptorJson["useNoValue"] = TranslateBoolean(root, "UseNoValue");
