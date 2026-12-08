@@ -1,3 +1,46 @@
-function(BuildLibXML2)
-  add_subdirectory(3rdparty/BuildLibXml2)
-endfunction()
+macro(BuildLibXML2)
+  # libxml2 is only used by the Azure SDK, to read the XML replies of Azure Blob storage. It is built
+  # with its own CMake project, as a static library with only the parser, reader, writer and tree
+  # interfaces that the Azure SDK uses.
+  if (WIN32)
+    set(LIBXML2_LIBS_LIST "lib/libxml2s$<$<CONFIG:Debug>:d>.lib")
+  else()
+    set(LIBXML2_LIBS_LIST "lib/libxml2.a")
+  endif()
+
+  set(LIBXML2_CMAKE_ARGS
+    -DBUILD_SHARED_LIBS=OFF
+    -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+    -DCMAKE_INSTALL_LIBDIR=lib
+    -DLIBXML2_WITH_CATALOG=OFF
+    -DLIBXML2_WITH_DEBUG=OFF
+    -DLIBXML2_WITH_DOCS=OFF
+    -DLIBXML2_WITH_HTML=OFF
+    -DLIBXML2_WITH_HTTP=OFF
+    -DLIBXML2_WITH_ICONV=OFF
+    -DLIBXML2_WITH_ICU=OFF
+    -DLIBXML2_WITH_ISO8859X=OFF
+    -DLIBXML2_WITH_LEGACY=OFF
+    -DLIBXML2_WITH_MODULES=OFF
+    -DLIBXML2_WITH_OUTPUT=ON
+    -DLIBXML2_WITH_PATTERN=OFF
+    -DLIBXML2_WITH_PROGRAMS=OFF
+    -DLIBXML2_WITH_PUSH=ON
+    -DLIBXML2_WITH_PYTHON=OFF
+    -DLIBXML2_WITH_READER=ON
+    -DLIBXML2_WITH_READLINE=OFF
+    -DLIBXML2_WITH_REGEXPS=OFF
+    -DLIBXML2_WITH_SAX1=OFF
+    -DLIBXML2_WITH_TESTS=OFF
+    -DLIBXML2_WITH_THREADS=ON
+    -DLIBXML2_WITH_VALID=OFF
+    -DLIBXML2_WITH_WRITER=ON
+    -DLIBXML2_WITH_XINCLUDE=OFF
+    -DLIBXML2_WITH_XPATH=OFF
+    -DLIBXML2_WITH_ZLIB=OFF
+  )
+
+  BuildExternal(libxml2 ${libxml2_VERSION} "" ${libxml2_SOURCE_DIR} "${LIBXML2_LIBS_LIST}" "" ON "${LIBXML2_CMAKE_ARGS}")
+  set(LIBXML2_LIBRARY "${libxml2_INSTALL_INT_CONFIG}/${LIBXML2_LIBS_LIST}")
+  set(LIBXML2_INCLUDE_DIR "${libxml2_INSTALL_INT_CONFIG}/include/libxml2")
+endmacro()

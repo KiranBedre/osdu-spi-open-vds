@@ -30,6 +30,7 @@ function(add_test_executable name)
   target_link_libraries(${name} PRIVATE openvds_objects hue_bds_objects gtest gtest_main)
   addSystemHeadersToTarget(${name} "${include_3rdparty}")
   target_compile_definitions(${name} PRIVATE openvds_EXPORTS)
+  target_compile_definitions(${name} PRIVATE -DHUEBDS_EXPORTS= ) # We're not building HueBulkDataStore as a shared library
   add_dependencies(${name} TestRootTarget)
   gtest_discover_tests(${name}
     DISCOVERY_TIMEOUT 25
@@ -109,6 +110,7 @@ if (NOT ENABLE_ASAN)
 
   add_test_executable(vds_integration_tests
     VDS/ParseVDSJsonTest.cpp
+    VDS/ParseVDSObjectTest.cpp
     VDS/RequestVolumeCleanupThread.cpp
     VDS/ParseConnectionStringTest.cpp
     VDS/LoggingTests.cpp

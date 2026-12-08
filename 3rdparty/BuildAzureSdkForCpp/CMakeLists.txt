@@ -295,7 +295,14 @@ if(BUILD_TRANSPORT_CURL)
     target_link_libraries(azure-core PRIVATE OpenSSL::SSL OpenSSL::Crypto)
   endif()
 
-  target_link_libraries(azure-core PRIVATE LibXml2)
+  # libxml2 is built as an external project by CMake/BuildLibXML2.cmake
+  add_dependencies(azure-core libxml2)
+  target_include_directories(azure-core SYSTEM PRIVATE "${LIBXML2_INCLUDE_DIR}")
+  target_compile_definitions(azure-core PRIVATE LIBXML_STATIC)
+  target_link_libraries(azure-core PRIVATE "${LIBXML2_LIBRARY}")
+  if (NOT WIN32)
+    target_link_libraries(azure-core PRIVATE m)
+  endif()
 
   if (BUILD_CURL)
     target_compile_definitions(azure-core PRIVATE CURL_STATICLIB=1)
