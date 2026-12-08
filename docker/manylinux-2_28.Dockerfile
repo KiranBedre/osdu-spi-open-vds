@@ -7,7 +7,7 @@ RUN dnf -y install dnf-plugins-core epel-release
 RUN dnf -y config-manager --set-enabled powertools && dnf -y update
 
 RUN dnf -y groupinstall "Development Tools"
-RUN dnf -y install cmake ninja-build perl-IPC-Cmd ccache
+RUN dnf -y install cmake ninja-build perl-IPC-Cmd perl-Time-Piece ccache
 
 RUN dnf -y install doxygen java-1.8.0-openjdk-devel libxml2-devel zlib-devel openssl-devel libcurl-devel libuv libuuid-devel
 
